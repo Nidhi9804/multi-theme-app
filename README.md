@@ -30,5 +30,21 @@ A responsive React + TypeScript app that supports dynamic theme switching (Minim
 - Fake Store API
 
 ---
+🚀 How to Start the Project
+🛠 1. Create a Vite + React + TypeScript App
+* Open your terminal and run:
+* npm create vite@latest my-app --template react-ts
+* Choose React from the options.
+* Choose TypeScript when prompted.
+This will create a basic Vite + React TypeScript project in a folder named my-app
+📁 2. Copy Project Files
+git clone https://github.com/your-username/your-repo.git
+📦 3. Install Dependencies
+* cd my-app
+* npm install
+▶️ 4. Start the Development Server
+npm run dev
+✅ Done!
+Your app is now running and ready for development!
 
 
