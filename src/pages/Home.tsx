@@ -15,7 +15,6 @@ const Container = styled.main<{ layout: string }>`
   min-height: 100vh;
   width: 100vw;
   height:100vh;
-
   overflow-x: hidden;  
   box-sizing: border-box;
 `;
@@ -76,6 +75,10 @@ const Title = styled.h2`
   @media (max-width: 480px) {
     margin-top: 19vh; 
   }
+  @media (max-width: 1024px) {
+    margin-top: 8vh;
+  }
+
 `;
 
 
@@ -174,8 +177,6 @@ const FeatureImage = styled.img`
     transform: scale(1.03);
   }
 `;
-
-
 
 // ---------- Component ----------
 export const Home: React.FC = () => {

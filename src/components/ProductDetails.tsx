@@ -1,4 +1,3 @@
-// ProductDetails.tsx
 import { useParams } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import styled from 'styled-components';
@@ -37,10 +36,9 @@ const Container = styled.div<{ layout: string }>`
           width: 100%;
         `}
     padding: 0 0.5rem;
-    margin-top: 1vh;
   }
 @media (max-width: 820px) {
-    margin-top: 114px;
+    margin-top: 173px;
 }
 `;
 

@@ -60,7 +60,7 @@ const Content = styled.section`
     margin-top: 7vh; 
   }
   @media (max-width: 820px) {
-    margin-top: 3vh; 
+    margin-top: 5vh; 
   }
 `;
 export const Contact = () => {

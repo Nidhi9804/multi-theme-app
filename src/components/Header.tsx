@@ -19,17 +19,22 @@ const HeaderBar = styled.header`
   font-family: ${({ theme }) => theme.font};
   border-bottom: 1px solid ${({ theme }) => theme.color};
   transition: all 0.4s ease;
-  box-sizing: border-box; 
+  box-sizing: border-box;
 
   @media (max-width: 768px) {
-    flex-direction: column;
-    align-items: flex-start;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
     padding: 1rem;
     gap: 1rem;
   }
 `;
 
-
+const LogoContainer = styled.div`
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+`;
 
 const Hamburger = styled.div`
   display: none;
@@ -68,25 +73,32 @@ const NavLinks = styled.nav<{ isSidebar: boolean; isMobileMenuOpen?: boolean }>`
           height: calc(100vh - 80px);
 
           @media (max-width: 768px) {
-            margin-top: 6vh; 
+            margin-top: 6vh;
           }
-        
+
           @media (max-width: 480px) {
-            margin-top: 7vh; 
+            margin-top: 7vh;
           }
         `
       : css`
-          flex-direction: row;
-          align-items: center;
-
           @media (max-width: 768px) {
-            display: ${isMobileMenuOpen ? 'flex' : 'none'};
+            position: absolute;
+            top: 55%;
+            left: 1rem;
+            right: 1rem;
+            background: ${({ theme }) => theme.background};
             flex-direction: column;
             align-items: stretch;
-            width: auto;
-            background: ${({ theme }) => theme.background};
-            padding: 1rem 0;
-            gap: 0.5rem;
+            display: ${isMobileMenuOpen ? 'flex' : 'none'};
+            z-index: 998;
+            padding: 1rem;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            border-radius: 10px;
+          }
+
+          @media (min-width: 769px) {
+            flex-direction: row;
+            align-items: center;
           }
         `}
 
@@ -98,7 +110,7 @@ const NavLinks = styled.nav<{ isSidebar: boolean; isMobileMenuOpen?: boolean }>`
     border-radius: 5px;
     text-decoration: none;
     text-align: center;
-    width: auto; 
+    width: auto;
 
     &:hover {
       background: ${({ theme }) => theme.color};
@@ -107,12 +119,10 @@ const NavLinks = styled.nav<{ isSidebar: boolean; isMobileMenuOpen?: boolean }>`
   }
 `;
 
-
-
 const DropdownWrapper = styled.div`
   position: relative;
   width: 100%;
-  max-width: 220px; /* Adjust as needed */
+  max-width: 220px;
   font-family: ${({ theme }) => theme.font};
 `;
 
@@ -135,7 +145,7 @@ const DropdownList = styled.ul<{ isOpen: boolean }>`
   top: calc(100% + 8px);
   left: 0;
   width: 100%;
-  max-width: 220px; /* Match the wrapper */
+  max-width: 220px;
   max-height: ${({ isOpen }) => (isOpen ? '300px' : '0')};
   opacity: ${({ isOpen }) => (isOpen ? 1 : 0)};
   background: ${({ theme }) => theme.color};
@@ -166,10 +176,9 @@ export const Header = () => {
   const { themeName, setThemeName } = useTheme();
   const isSidebar = themeName === 'theme2';
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
   const toggleMobileMenu = () => setIsMobileMenuOpen(prev => !prev);
-  const toggleDropdown = () => {
-    setIsOpen((prev) => !prev);
-  };
+  const toggleDropdown = () => setIsOpen(prev => !prev);
 
   const handleClickOutside = (e: MouseEvent) => {
     if (dropdownRef.current && !dropdownRef.current.contains(e.target as Node)) {
@@ -185,36 +194,37 @@ export const Header = () => {
   return (
     <>
       <HeaderBar>
-     
-  <h1>🎨 Theme App</h1>
+        <LogoContainer>
+          <h1>🎨 Theme App</h1>
+          {!isSidebar && (
+            <Hamburger onClick={toggleMobileMenu}>
+              <span></span>
+              <span></span>
+              <span></span>
+            </Hamburger>
+          )}
+        </LogoContainer>
 
-  {!isSidebar && (
-    <>
-      <Hamburger onClick={toggleMobileMenu}>
-        <span></span>
-        <span></span>
-        <span></span>
-      </Hamburger>
-      <NavLinks isSidebar={false} isMobileMenuOpen={isMobileMenuOpen}>
-        <Link to="/" onClick={() => setIsMobileMenuOpen(false)}>Home</Link>
-        <Link to="/about" onClick={() => setIsMobileMenuOpen(false)}>About</Link>
-        <Link to="/contact" onClick={() => setIsMobileMenuOpen(false)}>Contact</Link>
-      </NavLinks>
-    </>
-  )}
+        {!isSidebar && (
+          <NavLinks isSidebar={false} isMobileMenuOpen={isMobileMenuOpen}>
+            <Link to="/" onClick={() => setIsMobileMenuOpen(false)}>Home</Link>
+            <Link to="/about" onClick={() => setIsMobileMenuOpen(false)}>About</Link>
+            <Link to="/contact" onClick={() => setIsMobileMenuOpen(false)}>Contact</Link>
+          </NavLinks>
+        )}
 
-  <DropdownWrapper ref={dropdownRef}>
-    <DropdownHeader onClick={toggleDropdown}>
-      {themeName === 'theme1' ? ' Theme 1' : themeName === 'theme2' ? ' Theme 2' : ' Theme 3'}
-      <span>▼</span>
-    </DropdownHeader>
-    <DropdownList isOpen={isOpen}>
-      <DropdownItem onClick={() => { setThemeName('theme1'); setIsOpen(false); }}> Theme 1 </DropdownItem>
-      <DropdownItem onClick={() => { setThemeName('theme2'); setIsOpen(false); }}> Theme 2 </DropdownItem>
-      <DropdownItem onClick={() => { setThemeName('theme3'); setIsOpen(false); }}> Theme 3 </DropdownItem>
-    </DropdownList>
-  </DropdownWrapper>
-</HeaderBar>
+        <DropdownWrapper ref={dropdownRef}>
+          <DropdownHeader onClick={toggleDropdown}>
+            {themeName === 'theme1' ? ' Theme 1' : themeName === 'theme2' ? ' Theme 2' : ' Theme 3'}
+            <span>▼</span>
+          </DropdownHeader>
+          <DropdownList isOpen={isOpen}>
+            <DropdownItem onClick={() => { setThemeName('theme1'); setIsOpen(false); }}> Theme 1 </DropdownItem>
+            <DropdownItem onClick={() => { setThemeName('theme2'); setIsOpen(false); }}> Theme 2 </DropdownItem>
+            <DropdownItem onClick={() => { setThemeName('theme3'); setIsOpen(false); }}> Theme 3 </DropdownItem>
+          </DropdownList>
+        </DropdownWrapper>
+      </HeaderBar>
 
       {isSidebar && (
         <NavLinks isSidebar={true}>

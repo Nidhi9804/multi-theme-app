@@ -31,5 +31,4 @@ A responsive React + TypeScript app that supports dynamic theme switching (Minim
 
 ---
 
-## 🗂️ Folder Structure
 
